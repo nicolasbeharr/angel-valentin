@@ -131,7 +131,6 @@ textarea::placeholder{color:#666972}
 #cara{position:absolute;inset:0;width:100%;height:100%;display:block}
 #zoom{transition:transform .7s var(--sale)}
 .joya{transition:opacity .3s}
-.joya path{fill:none;stroke-linecap:round}
 #cara circle.toca{fill:transparent;cursor:pointer}
 .pier .txt{padding:var(--alto) max(var(--lado),calc((100vw - 1520px)/2 + var(--lado))) var(--alto) clamp(28px,5vw,88px);align-self:center}
 .pier .txt>p{color:#f0d9dc;margin:18px 0 30px;max-width:32em;font-size:19px}
@@ -331,15 +330,15 @@ $('.filtro').innerHTML=['Todos',...new Set(OBRAS.map(o=>o[2]))].map((e,i)=>`<but
 $('.filtro').addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b) return; const e=b.textContent, todo=e==='Todos';
  $$('.filtro button').forEach(x=>x.setAttribute('aria-pressed',x===b)); $('.pared').dataset.f=todo?'todos':'uno'; $$('.pared a').forEach(a=>a.hidden=!todo&&a.dataset.e!==e)});
 
-/* Piercings: cada joya va dibujada sobre la foto; [nombre, frase, precio, x, y, trazos, bolas] */
+/* Piercings: cada joya es un render 3D transparente sobre la foto; [nombre, frase, precio, x, y, archivo, caja x, caja y, lado] */
 const PIER=[
- ['Ceja','en la ceja','$40',782,602,[],[[771,566,12],[794,640,12]]],
- ['Nariz','en la nariz','$35',1052,972,['M1048 934C1026 950 1022 994 1042 1010C1056 1020 1072 1012 1075 999'],[]],
- ['Labio','en el labio','$40',1020,1205,['M1020 1246C990 1232 988 1180 1018 1164'],[[1021,1247,9]]],
- ['Lóbulo de la oreja','en el lóbulo de la oreja','$25',298,1060,['M298 1004A56 56 0 1 0 349 1038'],[]],
- ['Cartílago de la oreja','en el cartílago de la oreja','$35',108,856,['M134 838C118 820 90 826 84 846','M140 868C124 850 96 856 91 876'],[]]];
-$('#cara').innerHTML=`<defs><radialGradient id="oro" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset=".28" stop-color="#f5cf72"/><stop offset=".7" stop-color="#c08422"/><stop offset="1" stop-color="#6d430c"/></radialGradient><filter id="som" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs><g id="zoom"><image href="${innerWidth<900&&devicePixelRatio<2?'img/cara-m.jpg':'img/cara.jpg'}" width="1296" height="1728"/>`
- +PIER.map(([,,,x,y,t,b])=>`<g class="joya"><g filter="url(#som)" opacity=".6" transform="translate(-4 7)">${t.map(d=>`<path d="${d}" stroke="#2a1206" stroke-width="9"/>`).join('')}${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r}" fill="#2a1206"/>`).join('')}</g>${t.map(d=>`<path d="${d}" stroke="#6d430c" stroke-width="11"/><path d="${d}" stroke="#d19a35" stroke-width="8"/><path d="${d}" stroke="#ffeeb0" stroke-width="2.6" transform="translate(-1.300 -1.300)"/>`).join('')}${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r}" fill="url(#oro)"/>`).join('')}</g>`).join('')
+ ['Ceja','en la ceja','$40',784,595,'ceja',690,510,200],
+ ['Nariz','en la nariz','$35',1056,955,'nariz',960,890,180],
+ ['Labio','en el labio','$40',1040,1187,'labio',940,1100,190],
+ ['Lóbulo de la oreja','en el lóbulo de la oreja','$25',298,1036,'lobulo',200,930,190],
+ ['Cartílago de la oreja','en el cartílago de la oreja','$35',114,856,'cartilago',20,770,190]];
+$('#cara').innerHTML=`<g id="zoom"><image href="${innerWidth<900&&devicePixelRatio<2?'img/cara-m.jpg':'img/cara.jpg'}" width="1296" height="1728"/>`
+ +PIER.map(([,,,,,f,x,y,l])=>`<image class="joya" href="img/j-${f}.webp" x="${x}" y="${y}" width="${l}" height="${l}"/>`).join('')
  +PIER.map(([,,,x,y])=>`<circle class="toca" cx="${x}" cy="${y}" r="74"/>`).join('')+'</g>';
 $('#lista').innerHTML=PIER.map(([n,,p])=>`<li><button type="button">${n}<b>desde ${p}</b></button></li>`).join('');
 let fija=-1;
