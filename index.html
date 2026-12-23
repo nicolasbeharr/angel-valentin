@@ -99,8 +99,8 @@ textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid 
 textarea::placeholder{color:#666972}
 .lado{position:sticky;top:24px;border-radius:14px;overflow:hidden;background:var(--tinta);color:#fff}
 .vista{position:relative;aspect-ratio:16/10;overflow:hidden}
-.vista .escena{--an:195%;left:-14.6%;top:-51%}
-.tat{position:absolute;inset:0;transform-origin:31.54% 42.6%;transition:transform .5s var(--sale)}
+.vista img{position:absolute;inset:0;transition:opacity .35s var(--sale)}
+.tat:not(.on) img{opacity:0!important}
 .vista p{position:absolute;left:16px;bottom:12px;font-size:15px;font-weight:500;background:rgba(18,18,20,.82);padding:5px 11px;border-radius:5px}
 .chat{padding:22px clamp(18px,2vw,30px) 28px}
 .chat h3{font-size:34px;margin-bottom:14px}
@@ -127,15 +127,21 @@ textarea::placeholder{color:#666972}
 /* Piercings */
 .pier{background:var(--vino);color:#fff}
 .pier .doble{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-.pier figure{min-height:760px;position:relative}
-.pier figure img{position:absolute;inset:0;object-position:60% 45%}
+.pier figure{min-height:760px;position:relative;overflow:hidden}
+#cara{position:absolute;inset:0;width:100%;height:100%;display:block}
+#zoom{transition:transform .7s var(--sale)}
+.joya{transition:opacity .3s}
+.joya path{fill:none;stroke-linecap:round}
+#cara circle.toca{fill:transparent;cursor:pointer}
 .pier .txt{padding:var(--alto) max(var(--lado),calc((100vw - 1520px)/2 + var(--lado))) var(--alto) clamp(28px,5vw,88px);align-self:center}
 .pier .txt>p{color:#f0d9dc;margin:18px 0 30px;max-width:32em;font-size:19px}
 .pier ul{list-style:none;padding:0;margin-bottom:30px}
-.pier li a{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;border-top:1px solid rgba(255,255,255,.24);text-decoration:none;font-size:20px;font-weight:500}
-.pier li a b{font-weight:400;color:#f0d9dc}
-.pier li:last-child a{border-bottom:1px solid rgba(255,255,255,.24)}
-@media(hover:hover){.pier li a:hover{text-decoration:underline}}
+.pier li button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:58px;padding:0 14px;border-top:1px solid rgba(255,255,255,.24);font-size:20px;font-weight:500;text-align:left;transition:background .2s,color .2s}
+.pier li button b{font-weight:400;color:#f0d9dc;transition:color .2s}
+.pier li:last-child button{border-bottom:1px solid rgba(255,255,255,.24)}
+.pier li .ve{background:#fff;color:var(--vino)}.pier li .ve b{color:var(--vino)}
+.pier .btn{display:flex;width:fit-content;min-width:290px;margin-bottom:16px;background:#fff;color:var(--vino)}
+@media(hover:hover){.pier .btn:hover{background:#f0d9dc}}
 .pier small{font-size:15px;color:#f0d9dc}
 
 /* Reseñas */
@@ -186,7 +192,7 @@ footer{border-top:1px solid rgba(255,255,255,.18);background:var(--tinta);color:
  .lado{position:static}
  .pared[data-f] a:nth-child(n){grid-column:span 6;aspect-ratio:3/4}
  .pared span{padding:44px 12px 11px;font-size:16px}
- .pier figure{min-height:0;aspect-ratio:1/1.05}
+ .pier figure{min-height:0;aspect-ratio:4/3;max-height:46svh;width:100%;position:sticky;top:0;z-index:1}.pier .txt{padding-top:44px}.pier .btn{width:100%}
  .pier .txt,.visita .txt{padding-inline:var(--lado)}
  .antes figure{display:none}
  .visita iframe{min-height:360px}
@@ -248,7 +254,7 @@ footer{border-top:1px solid rgba(255,255,255,.18);background:var(--tinta);color:
     <textarea id="idea" name="idea" maxlength="280" placeholder="Por ejemplo: un corazón con alas y el nombre de mi abuela"></textarea>
   </form>
   <div class="lado">
-    <div class="vista"><div class="escena"><img src="img/brazo.jpg" alt=""><div class="tat" id="tat"><img src="img/linea.webp" alt=""><img src="img/sombra.webp" alt=""><img id="tcol" src="img/color.webp" alt=""></div></div><p id="med" aria-live="polite"></p></div>
+    <div class="vista"><img src="img/vista.jpg" alt=""><div id="tat"></div><p id="med" aria-live="polite"></p></div>
     <div class="chat">
       <h3>Su mensaje</h3>
       <output id="msg" for="f"></output>
@@ -264,11 +270,12 @@ footer{border-top:1px solid rgba(255,255,255,.18);background:var(--tinta);color:
 </div></section>
 
 <section class="pier" id="piercings"><div class="doble">
-  <figure><img src="img/perfil.jpg" srcset="img/perfil-m.jpg 640w, img/perfil.jpg 1296w" sizes="(max-width:900px) 100vw, 50vw" loading="lazy" alt="Mujer de perfil con un piercing dorado en la nariz y varios en la oreja"></figure>
+  <figure><svg id="cara" viewBox="0 0 1296 1728" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mujer de perfil con cinco piercings dorados: ceja, nariz, labio, lóbulo y cartílago"></svg></figure>
   <div class="txt">
     <h2>Piercings</h2>
-    <p>Material esterilizado, joya incluida y la explicación de cómo limpiarlo en casa. Toque uno para preguntar por él.</p>
+    <p>Material esterilizado, joya incluida y la explicación de cómo limpiarlo en casa. Pase por la lista y mire cómo se ve cada uno.</p>
     <ul id="lista"></ul>
+    <a class="btn" id="pwa" target="_blank" rel="noopener"></a>
     <small>Precios de ejemplo.</small>
   </div>
 </div></section>
@@ -324,21 +331,44 @@ $('.filtro').innerHTML=['Todos',...new Set(OBRAS.map(o=>o[2]))].map((e,i)=>`<but
 $('.filtro').addEventListener('click',ev=>{const b=ev.target.closest('button'); if(!b) return; const e=b.textContent, todo=e==='Todos';
  $$('.filtro button').forEach(x=>x.setAttribute('aria-pressed',x===b)); $('.pared').dataset.f=todo?'todos':'uno'; $$('.pared a').forEach(a=>a.hidden=!todo&&a.dataset.e!==e)});
 
-/* Piercings */
-$('#lista').innerHTML=[['Nariz','nariz','$35'],['Oreja, lóbulo','lóbulo de la oreja','$25'],['Oreja, cartílago','cartílago de la oreja','$35'],['Ceja','ceja','$40'],['Ombligo','ombligo','$45']]
- .map(([n,z,p])=>`<li><a href="${wa(`Saludos. Quiero hacerme un piercing (${z}). ¿Qué día tiene disponible?`)}" target="_blank" rel="noopener">${n}<b>desde ${p}</b></a></li>`).join('');
+/* Piercings: cada joya va dibujada sobre la foto; [nombre, frase, precio, x, y, trazos, bolas] */
+const PIER=[
+ ['Ceja','en la ceja','$40',782,602,[],[[771,566,12],[794,640,12]]],
+ ['Nariz','en la nariz','$35',1052,972,['M1048 934C1026 950 1022 994 1042 1010C1056 1020 1072 1012 1075 999'],[]],
+ ['Labio','en el labio','$40',1020,1205,['M1020 1246C990 1232 988 1180 1018 1164'],[[1021,1247,9]]],
+ ['Lóbulo de la oreja','en el lóbulo de la oreja','$25',298,1060,['M298 1004A56 56 0 1 0 349 1038'],[]],
+ ['Cartílago de la oreja','en el cartílago de la oreja','$35',108,856,['M134 838C118 820 90 826 84 846','M140 868C124 850 96 856 91 876'],[]]];
+$('#cara').innerHTML=`<defs><radialGradient id="oro" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fffbe6"/><stop offset=".28" stop-color="#f5cf72"/><stop offset=".7" stop-color="#c08422"/><stop offset="1" stop-color="#6d430c"/></radialGradient><filter id="som" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs><g id="zoom"><image href="${innerWidth<900&&devicePixelRatio<2?'img/cara-m.jpg':'img/cara.jpg'}" width="1296" height="1728"/>`
+ +PIER.map(([,,,x,y,t,b])=>`<g class="joya"><g filter="url(#som)" opacity=".6" transform="translate(-4 7)">${t.map(d=>`<path d="${d}" stroke="#2a1206" stroke-width="9"/>`).join('')}${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r}" fill="#2a1206"/>`).join('')}</g>${t.map(d=>`<path d="${d}" stroke="#6d430c" stroke-width="11"/><path d="${d}" stroke="#d19a35" stroke-width="8"/><path d="${d}" stroke="#ffeeb0" stroke-width="2.6" transform="translate(-1.300 -1.300)"/>`).join('')}${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r}" fill="url(#oro)"/>`).join('')}</g>`).join('')
+ +PIER.map(([,,,x,y])=>`<circle class="toca" cx="${x}" cy="${y}" r="74"/>`).join('')+'</g>';
+$('#lista').innerHTML=PIER.map(([n,,p])=>`<li><button type="button">${n}<b>desde ${p}</b></button></li>`).join('');
+let fija=-1;
+function ver(i,cerca=true){
+ $$('.joya').forEach((j,k)=>j.style.opacity=i<0||k===i?1:0);
+ $$('#lista button').forEach((b,k)=>{b.classList.toggle('ve',k===i);b.setAttribute('aria-pressed',k===fija)});
+ const z=i>=0&&cerca?2.1:1, q=i<0?[0,0,0,648,864]:PIER[i], c=(v,m)=>Math.max(m*(1-z),Math.min(0,m/2-v*z));
+ $('#zoom').style.transform=`translate(${c(q[3],1296)}px,${c(q[4],1728)}px) scale(${z})`;
+ $('#pwa').textContent=i<0?'Preguntar por un piercing':'Preguntar por este piercing';
+ $('#pwa').href=wa(`Saludos. Quiero hacerme un piercing${i<0?'':' '+PIER[i][1]}. ¿Qué día tiene disponible?`);
+}
+const raton=matchMedia('(hover:hover)').matches;
+$$('#lista button').forEach((b,i)=>{if(raton) b.addEventListener('mouseenter',()=>ver(i)); b.addEventListener('focus',()=>ver(i)); b.addEventListener('click',()=>{fija=i;ver(i)})});
+$$('.toca').forEach((t,i)=>{if(raton) t.addEventListener('mouseenter',()=>ver(i,fija===i)); t.addEventListener('click',()=>{fija=i;ver(i)})});
+$('#lista').addEventListener('mouseleave',()=>ver(fija)); $('#cara').addEventListener('mouseleave',()=>ver(fija)); ver(-1);
 
 /* Cotizador */
 const OPS={
- tam:[['3 pulgadas','de unas 3 pulgadas',.6],['5 pulgadas','de unas 5 pulgadas',.82],['7 pulgadas','de unas 7 pulgadas',1.06],['Más grande','de más de 7 pulgadas',1.22]],
+ tam:[['3 pulgadas','de unas 3 pulgadas'],['5 pulgadas','de unas 5 pulgadas'],['7 pulgadas','de unas 7 pulgadas'],['Más grande','de más de 7 pulgadas']],
  zona:[['Antebrazo','en el antebrazo'],['Brazo','en el brazo'],['Pecho','en el pecho'],['Espalda','en la espalda'],['Pierna','en la pierna'],['Otra','en otra zona']],
  est:[['A color','a color'],['Negro y sombras','en negro y sombras'],['Línea fina','en línea fina'],['Cover-up','para tapar otro tatuaje']]}, DEF={tam:1,zona:0,est:0};
 for(const n in OPS) $(`[data-n=${n}]`).innerHTML=OPS[n].map((o,i)=>`<label><input type="radio" name="${n}" value="${i}"${i===DEF[n]?' checked':''}><span>${o[0]}</span></label>`).join('');
+const CAPAS=['linea','sombra','color'];
+$('#tat').innerHTML=OPS.tam.map((_,i)=>`<div class="tat">${CAPAS.map(c=>`<img src="img/t${i}-${c}.webp" alt="">`).join('')}</div>`).join('');
 function escribir(){
  const d=new FormData($('#f')), o=n=>OPS[n][d.get(n)], idea=d.get('idea').trim(), e=+d.get('est');
  const t=`Saludos. Quiero cotizar un tatuaje.\n\nIdea: ${idea||'se la cuento por aquí'}\nTamaño: ${o('tam')[0].toLowerCase()}\nÁrea: ${o('zona')[0].toLowerCase()}\nEstilo: ${o('est')[0].toLowerCase()}\n\n${e===3?'Le mando una foto del tatuaje que quiero tapar.':'¿Cuánto saldría y qué día tiene disponible?'}`;
  $('#msg').textContent=t; $('#wa').href=wa(t);
- $('#tat').style.transform=`scale(${o('tam')[2]})`; $('#tcol').style.opacity=e===0||e===3?1:0; $('#tat').children[1].style.opacity=e===2?0:1;
+ const sin=e===1?['color']:e===2?['sombra','color']:[]; $$('.tat').forEach((t,i)=>{t.classList.toggle('on',i===+d.get('tam')); CAPAS.forEach((c,j)=>t.children[j].style.opacity=sin.includes(c)?0:1)});
  $('#med').textContent=`Así se ven ${o('tam')[1].replace('de ','')} en un antebrazo`;
 }
 $('#f').addEventListener('input',escribir); $('#f').addEventListener('submit',e=>e.preventDefault()); escribir();
@@ -348,8 +378,8 @@ const piel=$('#piel'), pasos=$$('.pasos li'), CORTES=[0,.24,.5,.74], FIN=[.2,.46
 const NOM=['La plantilla','La línea','La sombra','El color'];
 $('.marcas').innerHTML=NOM.map(n=>`<button type="button" aria-label="Ver: ${n}"><i></i></button>`).join('');
 const tr=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a))), barras=$$('.marcas i'), K=[0,1,2,3].map(i=>$('#k'+i));
-/* el diseño ocupa del 14% al 49% del ancho de la foto */
-const corte=(k,v)=>{k.style.clipPath=`inset(0 ${100-(13+v*37)}% 0 0)`};
+/* el diseño ocupa del 17% al 48% del ancho de la foto */
+const corte=(k,v)=>{k.style.clipPath=`inset(0 ${100-(16+v*33)}% 0 0)`};
 let pend=false;
 function pintar(){
  pend=false; const r=piel.getBoundingClientRect(); let p=tr(-r.top,0,r.height-innerHeight);
